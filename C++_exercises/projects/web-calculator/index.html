@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agum | Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Calculator Heading -->
+        <header class="name">
+            <h1 class="title" style="font-family: 'Playfair Display', sherif;">Agum Calculator</h1>
+        </header>
+
+
+        <!-- Calculator Display -->
+        <div class="display-screen">
+
+            <form id="calculator-form">
+
+                <input
+                    type="text"
+                    id="display"
+                    placeholder="0"
+                    aria-label="Calculator display"
+                    readonly
+                >
+
+            </form>
+
+        </div>
+
+
+        <!-- Calculator Buttons -->
+        <div class="buttons">
+
+            <!-- Utility Buttons -->
+            <button type="button" class="btn util"
+                onclick="clearDisplay()">
+                AC
+            </button>
+
+            <button type="button" class="btn util"
+                onclick="deleteLast()">
+                DEL
+            </button>
+
+            <button type="button" class="btn util"
+                onclick="appendToDisplay('%')">
+                %
+            </button>
+
+            <button type="button" class="btn op"
+                onclick="appendToDisplay('/')">
+                ÷
+            </button>
+
+
+            <!-- Number Row 1 -->
+            <button type="button" class="btn"
+                onclick="appendToDisplay('7')">
+                7
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('8')">
+                8
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('9')">
+                9
+            </button>
+
+            <button type="button" class="btn op"
+                onclick="appendToDisplay('*')">
+                ×
+            </button>
+
+
+            <!-- Number Row 2 -->
+            <button type="button" class="btn"
+                onclick="appendToDisplay('4')">
+                4
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('5')">
+                5
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('6')">
+                6
+            </button>
+
+            <button type="button" class="btn op"
+                onclick="appendToDisplay('-')">
+                −
+            </button>
+
+
+            <!-- Number Row 3 -->
+            <button type="button" class="btn"
+                onclick="appendToDisplay('1')">
+                1
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('2')">
+                2
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('3')">
+                3
+            </button>
+
+            <button type="button" class="btn op"
+                onclick="appendToDisplay('+')">
+                +
+            </button>
+
+
+            <!-- Bottom Row -->
+            <button type="button" class="btn wide"
+                onclick="appendToDisplay('0')">
+                0
+            </button>
+
+            <button type="button" class="btn"
+                onclick="appendToDisplay('.')">
+                .
+            </button>
+
+            <button type="button" class="btn equals"
+                onclick="calculateResult()">
+                =
+            </button>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

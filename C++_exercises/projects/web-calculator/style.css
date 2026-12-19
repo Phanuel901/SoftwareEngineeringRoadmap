@@ -1,0 +1,209 @@
+
+:root {
+    --page: #eae7df;
+    --body: #222421;
+    --screen: #cbd4c2;
+    --ink: #20251e;
+
+    --key: #383b36;
+    --key-hover: #494d46;
+
+    --key-util: #62645b;
+    --key-op: #d8d4c8;
+
+    --accent: #c65d38;
+    --accent-hover: #dc7049;
+
+    --text: #f5f3ed;
+    --muted: #a8aaa0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+
+    background: var(--page);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* CALCULATOR BODY */
+
+.container {
+    width: 100%;
+    max-width: 340px;
+
+    padding: 24px;
+
+    background: var(--body);
+    border-radius: 22px;
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.15),
+        0 5px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* TITLE */
+
+.title {
+    margin-bottom: 18px;
+
+    color: var(--muted);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* DISPLAY */
+
+#display {
+    width: 100%;
+    height: 82px;
+
+    margin-bottom: 22px;
+    padding: 0 18px;
+
+    border: none;
+    border-radius: 12px;
+    outline: none;
+
+    background: var(--screen);
+    color: var(--ink);
+
+    font-family: 'Consolas', monospace;
+    font-size: 2.1rem;
+    font-weight: 600;
+
+    text-align: right;
+
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+#display::placeholder {
+    color: var(--ink);
+    opacity: 0.4;
+}
+
+/* BUTTON GRID */
+
+.buttons {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* GENERAL BUTTONS */
+
+.btn {
+    height: 62px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--key);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+/* NUMBER BUTTONS */
+
+.btn:not(.util):not(.op):not(.equals) {
+    background: var(--key);
+}
+
+.btn:not(.util):not(.op):not(.equals):hover {
+    background: var(--key-hover);
+}
+
+/* UTILITY BUTTONS */
+
+.util {
+    background: var(--key-util);
+    color: var(--text);
+}
+
+.util:hover {
+    background: #77796e;
+}
+
+/* OPERATOR BUTTONS */
+
+.op {
+    background: var(--key-op);
+    color: var(--ink);
+}
+
+.op:hover {
+    background: #e7e2d5;
+}
+
+/* EQUALS BUTTON */
+
+.equals {
+    background: var(--accent);
+    color: white;
+}
+
+.equals:hover {
+    background: var(--accent-hover);
+}
+
+/* WIDE BUTTON */
+
+.wide {
+    grid-column: span 2;
+}
+
+/* BUTTON INTERACTIONS */
+
+.btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn:focus-visible,
+#display:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 380px) {
+    .container {
+        padding: 18px;
+    }
+
+    .btn {
+        height: 56px;
+        font-size: 1.1rem;
+    }
+
+    #display {
+        height: 72px;
+        font-size: 1.8rem;
+    }
+}
